@@ -1,0 +1,26 @@
+services:
+  gateway:
+    image: node:24-alpine
+    working_dir: /app
+    volumes: ["./gateway:/app/gateway:ro", "./lib:/app/lib:ro"]
+    command: ["node", "gateway/server.mjs"]
+    ports: ["127.0.0.1:8123:8123"]
+    environment:
+      AUTOMATION_SECRET: ${AUTOMATION_SECRET:?Set a random shared secret}
+      WORKFLOW_KEY: ${WORKFLOW_KEY:?Set a different random key}
+      N8N_WEBHOOK_KEY: ${N8N_WEBHOOK_KEY:?Set a different random key}
+      CONVEX_SITE_URL: ${CONVEX_SITE_URL:?Set Convex HTTP URL}
+      N8N_URL: http://n8n:5678
+    restart: unless-stopped
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:stable
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: ["n8n_data:/home/node/.n8n"]
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set a separate random key}
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      GENERIC_TIMEZONE: UTC
+    restart: unless-stopped
+volumes:
+  n8n_data:

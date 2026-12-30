@@ -1,0 +1,73 @@
+{
+  "name": "LendLoop \u00b7 request status notification",
+  "nodes": [
+    {
+      "id": "event",
+      "name": "Signed event ingress",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 200],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lendloop-events",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "webhookId": "lendloop-events",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "configure-gateway-key",
+          "name": "LendLoop gateway key"
+        }
+      }
+    },
+    {
+      "id": "notify",
+      "name": "Mock notification and idempotent receipt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 200],
+      "parameters": {
+        "method": "POST",
+        "url": "http://gateway:8123/notify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "configure-workflow-key",
+          "name": "LendLoop workflow key"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Signed event ingress": {
+      "main": [
+        [
+          {
+            "node": "Mock notification and idempotent receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

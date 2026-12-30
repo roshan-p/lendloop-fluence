@@ -1,0 +1,36 @@
+{
+  "name": "lendloop-fluence",
+  "version": "1.0.0",
+  "description": "LendLoop: tool lending with Clerk, Convex and signed n8n automation",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "codegen": "convex codegen"
+  },
+  "keywords": [],
+  "author": "Roshan Pandey",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@clerk/nextjs": "^7.15.3",
+    "convex": "^1.52.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "convex-test": "^0.0.76",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^7.0.0",
+    "vitest": "4.1.12"
+  }
+}
